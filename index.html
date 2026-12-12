@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<title>AXE Keyboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#090b14; --surface:#131729; --surface2:#1b2038; --line:#262c47;
+    --text:#f2f4fb; --muted:#9aa3bf;
+    --purple:#8b5cf6; --purple2:#a78bfa; --green:#1fe08a;
+    --jazz:#ff6a57; --easy:#22c38f;
+    color-scheme: dark;
+    box-sizing:border-box;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:var(--bg);color:var(--text);}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,.brand{font-family:'Rajdhani',sans-serif;}
+  main{max-width:520px;margin:0 auto;padding:28px 20px 60px;}
+
+  .brand{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;letter-spacing:.04em;font-size:15px;margin-bottom:28px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);}
+
+  h1{font-size:42px;font-weight:700;line-height:1.05;margin:0 0 10px;}
+  h1 span{color:var(--purple2);}
+  .lede{color:var(--muted);font-size:16.5px;line-height:1.6;margin:0 0 26px;max-width:40ch;}
+
+  .mock{
+    background:linear-gradient(160deg,var(--surface),var(--surface2));
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:18px;
+    margin-bottom:28px;
+    box-shadow:0 20px 50px -20px rgba(139,92,246,.35);
+  }
+  .mock .bar{display:flex;gap:7px;margin-bottom:14px;}
+  .mock .bar span{width:30px;height:9px;border-radius:5px;background:var(--surface2);}
+  .mock .bar span:first-child{background:var(--green);width:46px;}
+  .mock .field{
+    background:#0d1020;border:1px solid var(--line);border-radius:10px;
+    height:40px;display:flex;align-items:center;padding:0 12px;
+    color:var(--muted);font-size:13.5px;margin-bottom:14px;
+  }
+  .mock .caret{display:inline-block;width:2px;height:14px;background:var(--green);margin-right:6px;animation:blink 1s steps(1) infinite;}
+  .row{display:flex;gap:6px;margin-bottom:6px;}
+  .row:nth-child(2){padding:0 10px;}
+  .row:nth-child(3){padding:0 20px;}
+  .key{
+    flex:1;height:30px;border-radius:7px;background:var(--surface2);
+    transition:background .15s, box-shadow .15s;
+  }
+  .key.lit{background:var(--purple);box-shadow:0 0 16px rgba(139,92,246,.75);}
+  @keyframes blink{50%{opacity:0;}}
+
+  .price{
+    display:flex;align-items:baseline;gap:8px;margin:4px 0 22px;
+  }
+  .price .amt{font-family:'Rajdhani',sans-serif;font-size:40px;font-weight:700;color:var(--green);}
+  .price .cur{color:var(--muted);font-size:14px;}
+
+  .cta{
+    display:block;text-align:center;text-decoration:none;
+    background:var(--green);color:#06130c;font-weight:700;font-size:16px;
+    padding:15px;border-radius:13px;box-shadow:0 10px 24px -8px rgba(31,224,138,.5);
+  }
+
+  section{margin-top:46px;}
+  h2{font-size:22px;margin:0 0 16px;font-weight:700;}
+
+  .feat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .feat li{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:13px;
+    padding:13px 14px;font-size:14.5px;color:#d8dcec;line-height:1.5;
+  }
+  .feat li i{
+    width:7px;height:7px;border-radius:50%;background:var(--purple2);
+    margin-top:7px;flex:none;
+  }
+
+  .steps{display:flex;flex-direction:column;gap:14px;}
+  .step{display:flex;gap:14px;align-items:flex-start;}
+  .step .n{
+    font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;
+    width:30px;height:30px;border-radius:50%;background:var(--surface2);
+    display:flex;align-items:center;justify-content:center;flex:none;color:var(--purple2);
+  }
+  .step p{margin:4px 0 0;color:#d8dcec;font-size:14.5px;line-height:1.55;}
+
+  .pay-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:18px;margin-bottom:12px;
+  }
+  .pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .pay-row+.pay-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  .pay-label{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;}
+  .pay-label i{width:9px;height:9px;border-radius:50%;flex:none;}
+  .pay-label i.jazz{background:var(--jazz);}
+  .pay-label i.easy{background:var(--easy);}
+  .pay-num{font-family:'Rajdhani',sans-serif;font-size:19px;letter-spacing:.03em;color:var(--text);}
+  .copy{
+    background:var(--surface2);border:1px solid var(--line);color:var(--text);
+    font-size:12.5px;padding:7px 11px;border-radius:9px;font-weight:600;
+  }
+
+  .wa{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    background:linear-gradient(135deg,var(--purple),#6d28d9);
+    color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;
+    padding:16px;border-radius:14px;margin-top:4px;
+  }
+  .note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:12px;line-height:1.6;}
+
+  footer{margin-top:50px;color:var(--muted);font-size:12px;text-align:center;line-height:1.7;}
+</style>
+</head>
+<body>
+<main>
+
+  <div class="brand"><span class="dot"></span>AXE KEYBOARD</div>
+
+  <h1>Jo type karo,<br><span>khud send ho.</span></h1>
+  <p class="lede">Letters, numbers aur words apne aap chat me chali jaati hain — kisi bhi app ke chatbox me, ek custom keyboard se.</p>
+
+  <div class="mock">
+    <div class="bar"><span></span><span></span></div>
+    <div class="field"><span class="caret"></span>azzz</div>
+    <div class="row">
+      <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+      <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+      <div class="key"></div><div class="key"></div>
+    </div>
+    <div class="row">
+      <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+      <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+      <div class="key"></div>
+    </div>
+    <div class="row">
+      <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+      <div class="key"></div><div class="key"></div><div class="key"></div>
+    </div>
+  </div>
+
+  <div class="price"><span class="amt">Rs 2000</span><span class="cur">ek baar ki payment</span></div>
+  <a class="cta" href="#pay">Khareedo</a>
+
+  <section>
+    <h2>Isme kya milta hai</h2>
+    <ul class="feat">
+      <li><i></i>Alphabet type karte hi auto-send, aap chuno kitne letters par (1 se 9)</li>
+      <li><i></i>Number pad bhi auto-send karta hai, digits ki ginti aap set karo</li>
+      <li><i></i>10,000-word dictionary se poora word complete hote hi khud chala jaye</li>
+      <li><i></i>Floating panel jo screen par kahin bhi drag ho sakta hai, kisi bhi app ke upar</li>
+      <li><i></i>Keyboard ka size chhota-bada apni marzi se</li>
+      <li><i></i>Apni pasand ki tasveer keyboard ke peeche laga sakte ho</li>
+      <li><i></i>Yalla Ludo jaisi chat rooms ke liye khaas taur par bana hua send-tap system</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Kharidne ka tareeqa</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><p>Neeche diye JazzCash ya Easypaisa number par Rs 2000 bhejo.</p></div>
+      <div class="step"><div class="n">2</div><p>Payment ka screenshot WhatsApp button se bhej do.</p></div>
+      <div class="step"><div class="n">3</div><p>Thodi dair me aapko APK ka download link WhatsApp par mil jayega.</p></div>
+    </div>
+  </section>
+
+  <section id="pay">
+    <h2>Payment details</h2>
+    <div class="pay-card">
+      <div class="pay-row">
+        <div class="pay-label"><i class="jazz"></i>JazzCash</div>
+        <div class="pay-num">0325 992 3740</div>
+      </div>
+      <div class="pay-row">
+        <div class="pay-label"><i class="easy"></i>Easypaisa</div>
+        <div class="pay-num">0325 992 3740</div>
+      </div>
+      <div class="pay-row">
+        <span></span>
+        <button class="copy" id="copyBtn" type="button">Number copy karo</button>
+      </div>
+    </div>
+
+    <a class="wa" href="https://wa.me/923340474373?text=Hi%21%20Mujhe%20AXE%20keyboard%20%28Rs%202000%29%20chahiye.%20Payment%20ka%20screenshot%20bhej%20raha%20hoon." target="_blank" rel="noopener">
+      Screenshot WhatsApp par bhejo
+    </a>
+    <p class="note">Delivery sirf payment confirm hone ke baad hoti hai. Koi refund nahi, isliye number sahi se check kar ke bhejo.</p>
+  </section>
+
+  <footer>AXE Keyboard — kisi bhi game ya chat app ke saath kaam karta hai.<br>Yalla Ludo ka naam sirf misaal ke taur par liya gaya hai.</footer>
+
+</main>
+
+<script>
+  try{
+    var keys = document.querySelectorAll('.key');
+    var i = 0;
+    setInterval(function(){
+      keys.forEach(function(k){ k.classList.remove('lit'); });
+      keys[i % keys.length].classList.add('lit');
+      i++;
+    }, 220);
+  }catch(e){}
+
+  try{
+    var btn = document.getElementById('copyBtn');
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText('03259923740').then(function(){
+        btn.textContent = 'Copy ho gaya ✓';
+        setTimeout(function(){ btn.textContent = 'Number copy karo'; }, 1400);
+      }).catch(function(){});
+    });
+  }catch(e){}
+</script>
+</body>
+</html>
